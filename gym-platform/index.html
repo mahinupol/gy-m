@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Gym Management System</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>💪 SGMS</h1>
+                <span>Smart Gym Management</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li class="auth-buttons">
+                    <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegister()">Register</button>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Transform Your Gym Experience</h1>
+            <p class="hero-subtitle">Complete management solution for members, trainers, and administrators</p>
+            <div class="hero-buttons">
+                <button class="btn btn-large btn-primary" onclick="showRegister()">Get Started</button>
+                <button class="btn btn-large btn-outline" onclick="scrollToFeatures()">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-card">
+                <div class="stat-card">
+                    <h3>500+</h3>
+                    <p>Active Members</p>
+                </div>
+                <div class="stat-card">
+                    <h3>50+</h3>
+                    <p>Trainers</p>
+                </div>
+                <div class="stat-card">
+                    <h3>98%</h3>
+                    <p>Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Main Features of SGMS</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👤</div>
+                    <h3>Members</h3>
+                    <p>Login, Register, Check attendance and view their own progress.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Trainer Scheduling</h3>
+                    <p>For Trainers to submit their own schedules, assign workouts and see member activity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Payment & Subscription</h3>
+                    <p>Automatic invoicing, reminders and deluxe payment management and subscription tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Workout & Diet Suggestions</h3>
+                    <p>Simple AI recommendations based on member goals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dashboard & Analytics</h3>
+                    <p>Admins can check out real-time stats, member engagement and payment status.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Security</h3>
+                    <p>Safe login security, role based access and member's data encryption.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About SGMS</h2>
+            <p class="about-text">
+                Smart Gym Management System is a comprehensive platform designed to streamline 
+                gym operations, enhance member experience, and provide powerful analytics for 
+                administrators. Our system supports multiple user roles with specialized features 
+                for each.
+            </p>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginRole">Role</label>
+                    <select id="loginRole" required>
+                        <option value="member">Member</option>
+                        <option value="trainer">Trainer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+            <p class="form-footer">Don't have an account? <a href="#" onclick="showRegister(); closeLogin();">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegister()">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm" onsubmit="return handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerRole">Register as</label>
+                    <select id="registerRole" required>
+                        <option value="member">Member</option>
+                        <option value="trainer">Trainer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+            </form>
+            <p class="form-footer">Already have an account? <a href="#" onclick="showLogin(); closeRegister();">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Container (Hidden by default) -->
+    <div id="dashboardContainer" class="dashboard-container" style="display: none;"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Gym Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/dashboard.js"></script>
+    <script src="scripts/member.js"></script>
+    <script src="scripts/trainer.js"></script>
+    <script src="scripts/admin.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
